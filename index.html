@@ -169,6 +169,11 @@
           <button data-ms="140" class="on">🐍 Normal</button>
           <button data-ms="95">🚀 Schnell</button>
         </div>
+        <div class="row" id="sizes">
+          <button data-size="17" class="on">Feld: Normal</button>
+          <button data-size="23">Groß</button>
+          <button data-size="29">Riesig</button>
+        </div>
         <div class="row" id="skins">
           <button data-skin="blau" class="on" aria-label="Blaue Schlange"></button>
           <button data-skin="gruen" aria-label="Grüne Schlange"></button>
@@ -194,7 +199,7 @@
 
 <script>
 (() => {
-  const COLS = 17, ROWS = 17;
+  let COLS = 17, ROWS = 17; // Feldgröße, im Menü wählbar
   const canvas = document.getElementById('c');
   const ctx = canvas.getContext('2d');
   const stage = document.getElementById('stage');
@@ -296,7 +301,7 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     overlay.style.width = (boardPx + 2) + 'px';
     overlay.style.height = (boardPx + 2) + 'px';
-    overlay.style.fontSize = Math.max(9, Math.min(17, boardPx / 25)) + 'px';
+    overlay.style.fontSize = Math.max(9, Math.min(17, boardPx / 27)) + 'px';
     buildBoard();
     draw(performance.now(), 0);
   }
@@ -657,6 +662,26 @@
       }
     });
   });
+  function setSize(n) {
+    COLS = ROWS = n;
+    pick('sizes', 'size', n);
+    if (state === 'run') return;
+    if (state === 'pause') { // neues Feld = neues Spiel
+      state = 'menu';
+      ovTitle.innerHTML = TITLE;
+      ovText.textContent = 'Neue Feldgröße gewählt – das Spiel startet neu.';
+      startBtn.textContent = "Los geht's!";
+    }
+    reset();
+    resize();
+  }
+  document.querySelectorAll('#sizes button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const n = parseInt(btn.dataset.size, 10);
+      store('snake-size', String(n));
+      setSize(n);
+    });
+  });
   const applySkin = () => document.body.classList.toggle('nokia', skin === 'nokia');
   document.querySelectorAll('#skins button').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -671,6 +696,8 @@
   const savedSkin = store('snake-skin');
   if (savedSkin && pick('skins', 'skin', savedSkin)) skin = savedSkin; else pick('skins', 'skin', skin);
   applySkin();
+  const savedSize = parseInt(store('snake-size') || '', 10);
+  if (savedSize && document.querySelector('#sizes [data-size="' + savedSize + '"]')) { COLS = ROWS = savedSize; pick('sizes', 'size', savedSize); }
 
   // Pfeiltasten auf dem Bildschirm
   document.querySelectorAll('#pad button').forEach(btn => {
