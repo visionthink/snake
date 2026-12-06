@@ -76,7 +76,8 @@
   }
   #overlay {
     position: absolute;
-    display: flex; align-items: center; justify-content: center;
+    display: flex; align-items: safe center; justify-content: center;
+    font-size: 16px; /* wird per Skript an die Spielfeldgröße angepasst */
     background: rgba(8,28,18,.72);
     backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
     border-radius: 14px;
@@ -84,15 +85,15 @@
   #overlay.hidden { display: none; }
   .card {
     background: linear-gradient(#22593d, #163c29);
-    border-radius: 24px;
-    padding: 22px 26px; text-align: center; max-width: 440px; width: 92%;
-    max-height: 96%; overflow: auto;
+    border-radius: 1.4em;
+    padding: 1.1em 1.3em; text-align: center; width: 90%;
+    max-height: 96%; overflow: auto; margin: auto 0;
     box-shadow: 0 10px 30px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.16);
     animation: cardIn .25s ease-out;
   }
   @keyframes cardIn { from { transform: scale(.85); opacity: 0; } }
   .card h1 {
-    margin: 0 0 4px; font-size: 46px; font-weight: 900; letter-spacing: 2px;
+    margin: 0 0 .1em; font-size: 2.1em; line-height: 1.15; font-weight: 900; letter-spacing: .04em;
     text-shadow: 0 3px 0 rgba(0,0,0,.3);
   }
   .card h1 span {
@@ -100,21 +101,21 @@
     -webkit-background-clip: text; background-clip: text; color: transparent;
     text-shadow: none;
   }
-  .card p { margin: 6px 0 14px; color: var(--muted); font-size: 17px; line-height: 1.4; }
-  .row { display: flex; gap: 10px; justify-content: center; margin-bottom: 14px; }
+  .card p { margin: .3em 0 .8em; color: var(--muted); font-size: 1em; line-height: 1.35; }
+  .row { display: flex; gap: .55em; justify-content: center; margin-bottom: .75em; }
   .row button {
-    flex: 1; padding: 11px 6px; font-size: 16px; font-weight: 600;
+    flex: 1; padding: .6em .3em; font-size: .95em; font-weight: 600; border-radius: .9em;
     background: var(--panel-dark); border: 3px solid transparent;
   }
   .row button.on { border-color: var(--accent); }
-  #skins button { height: 46px; padding: 0; }
+  #skins button { height: 2.6em; padding: 0; min-width: 0; }
   #skins [data-skin="blau"] { background: linear-gradient(90deg, #3b82f6, #2563eb); }
   #skins [data-skin="gruen"] { background: linear-gradient(90deg, #4ccf58, #2ea13a); }
   #skins [data-skin="feuer"] { background: linear-gradient(90deg, #ffd43b, #ff8a1f, #e5261f); }
   #skins [data-skin="regenbogen"] { background: linear-gradient(90deg, #ff4d4d, #ffb03b, #f4f43b, #4cd964, #38b6ff, #a05cff); }
   #skins [data-skin="nokia"] {
     background: #c7f0d8; color: #43523d;
-    font-family: "Courier New", monospace; font-size: 14px; font-weight: 900; letter-spacing: 1px;
+    font-family: "Courier New", monospace; font-size: .8em; font-weight: 900; letter-spacing: 0;
   }
   body.nokia canvas {
     border-radius: 6px;
@@ -122,14 +123,14 @@
   }
   body.nokia #overlay { border-radius: 6px; }
   #startBtn {
-    width: 100%; padding: 15px; font-size: 24px; font-weight: 800;
+    width: 100%; padding: .55em; font-size: 1.45em; font-weight: 800; border-radius: .65em;
     background: linear-gradient(#ffe066, #ffc21a); color: #3a2a00;
     box-shadow: 0 5px 0 var(--accent-dark), inset 0 1px 0 rgba(255,255,255,.6);
   }
   #startBtn:active { box-shadow: 0 1px 0 var(--accent-dark); }
-  .opt { margin-top: 14px; font-size: 16px; color: var(--muted); }
-  .opt label { display: inline-flex; align-items: center; gap: 8px; }
-  .opt input { width: 22px; height: 22px; accent-color: var(--accent); }
+  .opt { margin-top: .8em; font-size: .95em; color: var(--muted); }
+  .opt label { display: inline-flex; align-items: center; gap: .5em; }
+  .opt input { width: 1.35em; height: 1.35em; margin: 0; accent-color: var(--accent); }
   #pad {
     display: grid;
     grid-template-columns: repeat(3, 78px);
@@ -295,6 +296,7 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     overlay.style.width = (boardPx + 2) + 'px';
     overlay.style.height = (boardPx + 2) + 'px';
+    overlay.style.fontSize = Math.max(9, Math.min(17, boardPx / 25)) + 'px';
     buildBoard();
     draw(performance.now(), 0);
   }
